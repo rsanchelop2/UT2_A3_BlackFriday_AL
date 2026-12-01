@@ -19,12 +19,25 @@ public class Almacen {
     }
 
     // TODO 1. Esperar espacio y depositar el ID sin superar la capacidad.
-    public void depositar(int id) throws InterruptedException {
-        throw new UnsupportedOperationException("Completa TODO 1");
+    public synchronized void depositar(int id) throws InterruptedException {
+        while (pedidos.size() >= capacidad && !cerrado) {
+            wait();
+        }
+
+        if (cerrado){
+            throw new IllegalStateException("El almacen esta cerrado");
+        }
+        pedidos.addLast(id);
+        depositados++;
+        maximo = Math.max(maximo, pedidos.size());
+
+        System.out.println("Se ha depositoado el pedido" + id);
+        notifyAll();
     }
 
     // TODO 2. Esperar un pedido o devolver null si está cerrado y vacío.
-    public Integer recoger() throws InterruptedException {
+    public synchronized Integer recoger() throws InterruptedException {
+        if (!cerrado)
         throw new UnsupportedOperationException("Completa TODO 2");
     }
 
