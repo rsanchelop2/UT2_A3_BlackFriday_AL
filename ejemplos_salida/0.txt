@@ -1,0 +1,19 @@
+BLACK FRIDAY: 0 pedidos, capacidad 3, tres repartidores. Modo: normal
+Observación 7A (antes de start): Repartidor-0 = NEW
+Observación 7A (antes de start): Repartidor-1 = NEW
+Observación 7A (antes de start): Repartidor-2 = NEW
+Repartidor-0: almacén vacío y abierto; espero pedidos.
+Repartidor-1: almacén vacío y abierto; espero pedidos.
+Repartidor-2: almacén vacío y abierto; espero pedidos.
+Productor: CIERRO la recepción. Pendientes: 0
+Repartidor-0: cerrado y vacío; termino con 0 retiradas.
+Repartidor-1: cerrado y vacío; termino con 0 retiradas.
+Repartidor-2: cerrado y vacío; termino con 0 retiradas.
+Observación 7C (después de todos los join): Productor = TERMINATED
+Observación 7C (después de todos los join): Repartidor-0 = TERMINATED
+Observación 7C (después de todos los join): Repartidor-1 = TERMINATED
+Observación 7C (después de todos los join): Repartidor-2 = TERMINATED
+Repartidor-0: [] | cancelado=false
+Repartidor-1: [] | cancelado=false
+Repartidor-2: [] | cancelado=false
+PRODUCIDOS=0 RETIRADOS=0 CONTADOS=0 UNICOS=0 PENDIENTES=0 MAXIMO=0 CANCELADOS=0
