@@ -71,7 +71,7 @@ public class Almacen {
     }
 
     // TODO 3. Cerrar la recepción y permitir que los demás comprueben el cierre.
-    public void cerrar() {
+    public synchronized void cerrar() {
         cerrado = true;
 
         System.out.println("No se aceptaran mas pedidos");
