@@ -31,13 +31,22 @@ public class AppPedidos {
             // hilos y nombrarlos Repartidor-0, Repartidor-1 y Repartidor-2.
             // No arrancar ninguno todavía: los arrancas un poco más abajo
             // Retira esta llamada cuando hayas completado el apartado.
-            pendiente();
+
+            for (int i = 0; i < tareas.length; i++) {
+                String nombre = "Repartidor-" + i;
+                hilos[i] = new Thread(tareas[i], nombre);
+            }
+
+
 
             // TODO 7A. Mostrar getName() y getState() de los tres repartidores
             // después de crearlos TODOS y antes de arrancar cualquiera.
             // Identificar el momento en el mensaje. Estado esperado: NEW.
 
             // TODO 5 (continuación). Arrancar TODOS los repartidores aquí.
+            for (Thread hilo : hilos) {
+                hilo.start();
+            }
 
             // Proporcionado: la cancelación ocurre ANTES de iniciar la producción.
             if (modo.equals("cancelar")) {
