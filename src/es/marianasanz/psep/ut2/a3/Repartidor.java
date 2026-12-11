@@ -21,9 +21,15 @@ public class Repartidor implements Runnable {
     // TODO 4. Recoger y registrar IDs hasta el cierre; atender la interrupción.
     @Override
     public void run() {
-
-
-
-        throw new UnsupportedOperationException("Completa TODO 4");
+        try {
+            Integer IdPedido;
+            while ((IdPedido = almacen.recoger()) != null) {
+                recogidos.add(IdPedido);
+                Thread.sleep(pausa);
+            }
+        } catch (InterruptedException e) {
+            cancelado = true;
+            Thread.currentThread().interrupt();
+        }
     }
 }
