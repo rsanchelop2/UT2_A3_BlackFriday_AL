@@ -42,6 +42,9 @@ public class AppPedidos {
             // TODO 7A. Mostrar getName() y getState() de los tres repartidores
             // después de crearlos TODOS y antes de arrancar cualquiera.
             // Identificar el momento en el mensaje. Estado esperado: NEW.
+            for (Thread hilo : hilos) {
+                System.out.println("[Antes de arrancar] " + hilo.getName() + " esta en el estado: " + hilo.getState());
+            }
 
             // TODO 5 (continuación). Arrancar TODOS los repartidores aquí.
             for (Thread hilo : hilos) {
@@ -54,6 +57,8 @@ public class AppPedidos {
                 // TODO 7B. Mostrar getName() y getState() de hilos[0] aquí,
                 // antes de cancelar: espera pedidos en el almacén vacío.
                 // Identificar el momento en el mensaje. Estado esperado: WAITING.
+                System.out.println("[Antes de cancelar] " + hilos[0].getName() + " esta en el estado: " + hilos[0].getState());
+
                 cancelar(hilos[0]);
                 hilos[0].join();
             }
@@ -66,6 +71,11 @@ public class AppPedidos {
             // TODO 7C. Después de todos los join(), mostrar getName() y getState()
             // del productor y de los tres repartidores, identificando el momento.
             // Estado esperado: TERMINATED en los cuatro hilos.
+            System.out.println("[Despues de join()] " + productor.getName() + " esta en el estado: " + productor.getState());
+            for (Thread hilo : hilos) {
+                System.out.println("[Despues de join()] " + hilo.getName() + " esta en el estado: " + hilo.getState());
+            }
+
             mostrarResumen(almacen, tareas);
         } finally {
             // Limpieza proporcionada para fallos de la prueba o interrupción de main.
