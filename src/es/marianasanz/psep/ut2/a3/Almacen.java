@@ -37,13 +37,46 @@ public class Almacen {
 
     // TODO 2. Esperar un pedido o devolver null si está cerrado y vacío.
     public synchronized Integer recoger() throws InterruptedException {
-        if (!cerrado)
-        throw new UnsupportedOperationException("Completa TODO 2");
+        while (pedidos.isEmpty() && !cerrado) {
+            wait();
+        }
+
+        if (pedidos.isEmpty()) {
+            return null;
+        }
+
+        Integer pedido = pedidos.removeFirst();
+        retirados++;
+
+        System.out.println("Pedido retirado: " + pedido);
+
+        notifyAll();
+
+        return pedido;
+
+
+
+//        if (!cerrado || depositados == 0) {
+//            wait();
+//            if (cerrado && depositados == 0) {
+//                return null;
+//            }
+//            if (pedidos.size() == 1) {
+//                retirados++;
+//                System.out.println("Pedido retirado");
+//                notifyAll();
+//            }
+//        }
+//        return null;
     }
 
     // TODO 3. Cerrar la recepción y permitir que los demás comprueben el cierre.
     public void cerrar() {
-        throw new UnsupportedOperationException("Completa TODO 3");
+        cerrado = true;
+
+        System.out.println("No se aceptaran mas pedidos");
+
+        notifyAll();
     }
 
     // Proporcionados: main los consulta solo DESPUÉS de todos los join().

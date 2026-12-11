@@ -21,6 +21,9 @@ public class Repartidor implements Runnable {
     // TODO 4. Recoger y registrar IDs hasta el cierre; atender la interrupción.
     @Override
     public void run() {
+
+
+
         throw new UnsupportedOperationException("Completa TODO 4");
     }
 }
