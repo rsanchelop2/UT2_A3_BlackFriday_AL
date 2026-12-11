@@ -87,7 +87,7 @@ public class AppPedidos {
 
     // TODO 6. Solicitar la cancelación sin cerrar el almacén.
     private static void cancelar(Thread hilo) {
-        throw new UnsupportedOperationException("Completa TODO 6");
+        hilo.interrupt();
     }
 
     private static void pendiente() {
